@@ -3,12 +3,13 @@ package com.example.partefinalprojeto_eniac;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Objects;
 
 public class CadastroActivity extends AppCompatActivity {
 
@@ -18,7 +19,6 @@ public class CadastroActivity extends AppCompatActivity {
     private EditText edtEndereco;
     private EditText edtSenha;
     private EditText edtConfirmarSenha;
-    private Button btnCadastrar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,14 +31,9 @@ public class CadastroActivity extends AppCompatActivity {
         edtEndereco = findViewById(R.id.edtEndereco);
         edtSenha = findViewById(R.id.edtSenha);
         edtConfirmarSenha = findViewById(R.id.edtConfirmarSenha);
-        btnCadastrar = findViewById(R.id.btnCadastrar);
+        Button btnCadastrar = findViewById(R.id.btnCadastrar);
 
-        btnCadastrar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                tentarCadastrar();
-            }
-        });
+        btnCadastrar.setOnClickListener(v -> tentarCadastrar());
     }
 
     private void tentarCadastrar() {
@@ -95,7 +90,7 @@ public class CadastroActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(confirmarSenha)) {
             edtConfirmarSenha.setError("Confirme sua senha");
             valido = false;
-        } else if (!confirmarSenha.equals(senha)) {
+        } else if (!Objects.equals(confirmarSenha, senha)) {
             edtConfirmarSenha.setError("As senhas não coincidem");
             valido = false;
         }

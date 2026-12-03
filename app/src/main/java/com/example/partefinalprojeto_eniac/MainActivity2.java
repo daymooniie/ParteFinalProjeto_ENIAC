@@ -52,7 +52,7 @@ public class MainActivity2 extends AppCompatActivity {
             RadioButton radioSelecionado = findViewById(idSelecionado);
             String tipoPagamento = radioSelecionado.getText().toString();
 
-            Intent intent = new Intent(this, MainActivity4.class);
+            Intent intent = new Intent(this, PagamentoActivity.class);
             intent.putExtra("rua", rua);
             intent.putExtra("numero", numero);
             intent.putExtra("cep", cep);
