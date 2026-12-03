@@ -42,7 +42,7 @@ public class LoginActivity extends AppCompatActivity {
         boolean autenticado = PreferenciasUsuario.validarLogin(this, email, senha);
 
         if (autenticado) {
-            startActivity(new Intent(LoginActivity.this, MainActivity3.class));
+            startActivity(new Intent(LoginActivity.this, UsuarioMainActivity.class));
             finish();
         } else {
             Toast.makeText(this, "Erro de autenticação: e-mail ou senha inválidos", Toast.LENGTH_LONG).show();
