@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import android.content.Intent;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 
 public class MainActivity3 extends AppCompatActivity {
@@ -28,16 +29,22 @@ public class MainActivity3 extends AppCompatActivity {
         ImageView setaVoltar = findViewById(R.id.setaVoltar);
         setaVoltar.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
-
+        LinearLayout layoutRetirada = findViewById(R.id.layoutRetirada);
+        LinearLayout layoutEntrega = findViewById(R.id.layoutEntrega);
         RadioButton radioRetirada = findViewById(R.id.radioRetirada);
-        radioRetirada.setOnClickListener(v -> {
+        RadioButton radioEntrega = findViewById(R.id.radioEntrega);
+
+        layoutRetirada.setOnClickListener(v -> {
+            radioRetirada.setChecked(true);
+            radioEntrega.setChecked(false);
             Intent intent = new Intent(this, MainActivity2.class);
             intent.putExtra("tipoEntrega", "Retirada");
             startActivity(intent);
         });
 
-        RadioButton radioEntrega = findViewById(R.id.radioEntrega);
-        radioEntrega.setOnClickListener(v -> {
+        layoutEntrega.setOnClickListener(v -> {
+            radioEntrega.setChecked(true);
+            radioRetirada.setChecked(false);
             Intent intent = new Intent(this, MainActivity.class);
             intent.putExtra("tipoEntrega", "Entrega");
             startActivity(intent);
